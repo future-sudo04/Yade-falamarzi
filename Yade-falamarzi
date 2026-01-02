@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>یادبود | حاج صدرالله (سرمست) فرامرزی</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+body {
+  background:#000;
+  color:#eee;
+  font-family:Vazirmatn,sans-serif;
+  text-align:center;
+  padding:30px 15px;
+}
+.container { max-width:700px; margin:auto; }
+h1 { font-size:2.3em; margin-bottom:10px; }
+h2 { font-weight:300; margin-top:5px; }
+.arabic { font-family:Amiri; font-size:1.4em; line-height:2; margin:15px 0; }
+.english { font-size:1em; opacity:0.85; margin-bottom:15px; }
+button {
+  background:none;
+  border:1px solid #888;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:30px;
+  margin:8px;
+  cursor:pointer;
+}
+button:hover { background:#111; }
+.counters { margin-top:15px; font-size:1.1em; }
+.candles { margin-top:15px; font-size:1.6em; }
+img.memorial-photo { width:160px; border-radius:50%; margin:15px 0; opacity:0.9; }
+.audio-player { margin-top:15px; width:100%; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>🕊️ یادبود</h1>
+<h2>حاج صدرالله (سرمست) فرامرزی</h2>
+
+<!-- عکس مرحوم (اختیاری) -->
+<!-- <img class="memorial-photo" src="photo.jpg" alt="مرحوم"> -->
+
+<p>او رفت… اما یادش در دل‌ها ماند.</p>
+
+<p class="arabic">
+إِنَّا لِلّهِ وَإِنَّـا إِلَيْهِ رَاجِعونَ
+</p>
+
+<p class="english">
+Indeed, we belong to God, and to Him we return.<br>
+May his soul rest in eternal peace.
+</p>
+
+<div>
+<button onclick="inc('salawat')">📿 صلوات</button>
+<button onclick="inc('fatiha')">📖 فاتحه</button>
+<button onclick="inc('candle')">🕯️ شمع</button>
+</div>
+
+<p class="counters">
+صلوات: <span id="salawat">0</span> |
+فاتحه: <span id="fatiha">0</span> |
+شمع: <span id="candle">0</span>
+</p>
+<div class="candles" id="candles"></div>
+
+<!-- صوت قرآن (اختیاری) -->
+<!-- <audio class="audio-player" controls>
+  <source src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/1.mp3" type="audio/mpeg">
+</audio> -->
+</div>
+
+<script>
+// 🔴 جایگزین کد Firebase خودت کن
+const firebaseConfig = {
+  apiKey: "AIzaSyCQCSy0ymBZbd4nqQVdZKa1ZqV0PEU6uGg",
+  authDomain: "yade-falamarzi.firebaseapp.com",
+  databaseURL: "https://yade-falamarzi-default-rtdb.firebaseio.com",
+  projectId: "yade-falamarzi",
+  storageBucket: "yade-falamarzi.firebasestorage.app",
+  messagingSenderId: "1078046991730",
+  appId: "1:1078046991730:web:3feb7ff9ba5fa7bf7329eb"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// نمایش مقادیر فعلی
+["salawat","fatiha","candle"].forEach(key=>{
+  db.ref(key).on("value",snap=>{
+    document.getElementById(key).innerText = snap.val();
+  });
+});
+
+// عملکرد دکمه‌ها
+function inc(key){
+  db.ref(key).transaction(v=>(v||0)+1);
+  if(key==="candle"){
+    document.getElementById("candles").innerHTML += "🕯️";
+  }
+}
+</script>
+
+</body>
+</html>
